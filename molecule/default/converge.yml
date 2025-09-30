@@ -15,5 +15,16 @@
     - name: "Create a test file"
       ansible.builtin.file:
         path: /tmp/molecule_test
+        state: file
+        mode: '0644'
+      changed_when: false
+      check_mode: false
+      ignore_errors: true
+
+    - name: "Ensure test file exists with correct permissions"
+      ansible.builtin.file:
+        path: /tmp/molecule_test
         state: touch
         mode: '0644'
+        modification_time: preserve
+        access_time: preserve
