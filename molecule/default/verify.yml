@@ -1,0 +1,17 @@
+---
+- name: Verify
+  hosts: all
+  gather_facts: false
+  tasks:
+    - name: "Check if test file exists"
+      ansible.builtin.stat:
+        path: /tmp/molecule_test
+      register: test_file
+
+    - name: "Verify test file was created"
+      ansible.builtin.assert:
+        that:
+          - test_file.stat.exists
+          - test_file.stat.isreg
+        fail_msg: "Test file was not created successfully"
+        success_msg: "Test file exists and is a regular file"

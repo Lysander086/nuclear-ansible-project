@@ -1,0 +1,19 @@
+---
+- name: Converge
+  hosts: all
+  tasks:
+    - name: "Include sample task"
+      ansible.builtin.debug:
+        msg: "This is a sample task for Molecule testing"
+
+    - name: "Ensure /tmp directory exists"
+      ansible.builtin.file:
+        path: /tmp
+        state: directory
+        mode: '0755'
+
+    - name: "Create a test file"
+      ansible.builtin.file:
+        path: /tmp/molecule_test
+        state: touch
+        mode: '0644'
