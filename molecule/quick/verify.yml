@@ -1,0 +1,16 @@
+---
+- name: Verify - Quick Scenario
+  hosts: all
+  gather_facts: false
+  tasks:
+    - name: "Check quick test file"
+      ansible.builtin.stat:
+        path: /tmp/quick_test
+      register: quick_file
+
+    - name: "Verify quick test file exists"
+      ansible.builtin.assert:
+        that:
+          - quick_file.stat.exists
+        fail_msg: "Quick test file was not created"
+        success_msg: "Quick test file exists"

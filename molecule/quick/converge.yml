@@ -1,0 +1,14 @@
+---
+- name: Converge - Quick Scenario
+  hosts: all
+  gather_facts: false
+  tasks:
+    - name: "Quick test task"
+      ansible.builtin.debug:
+        msg: "This is a quick test scenario"
+
+    - name: "Create a quick test file"
+      ansible.builtin.file:
+        path: /tmp/quick_test
+        state: touch
+        mode: '0644'

@@ -1,0 +1,37 @@
+---
+- name: Converge - Network Scenario
+  hosts: all
+  gather_facts: true
+  tasks:
+    - name: "Display hostname"
+      ansible.builtin.debug:
+        msg: "Running on {{ ansible_hostname }}"
+
+    - name: "Install network tools"
+      ansible.builtin.package:
+        name:
+          - net-tools
+          - iputils-ping
+          - traceroute
+        state: present
+
+    - name: "Get network interfaces"
+      ansible.builtin.command: ip addr show
+      register: network_interfaces
+      changed_when: false
+
+    - name: "Display network interfaces"
+      ansible.builtin.debug:
+        var: network_interfaces.stdout_lines
+
+    - name: "Test connectivity between nodes"
+      ansible.builtin.ping:
+      when: inventory_hostname == "network-device-01"
+
+    - name: "Create test network configuration file"
+      ansible.builtin.file:
+        path: /etc/network-test.conf
+        state: touch
+        mode: '0644'
+        modification_time: preserve
+        access_time: preserve

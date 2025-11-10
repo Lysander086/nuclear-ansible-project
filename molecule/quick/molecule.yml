@@ -1,0 +1,28 @@
+---
+dependency:
+  name: galaxy
+driver:
+  name: docker
+platforms:
+  - name: quick-instance
+    image: geerlingguy/docker-ubuntu2204-ansible:latest
+    pre_build_image: true
+    privileged: false
+    command: /usr/sbin/init
+provisioner:
+  name: ansible
+  inventory:
+    host_vars:
+      quick-instance:
+        ansible_user: root
+verifier:
+  name: ansible
+scenario:
+  name: quick
+  description: Quick test scenario without idempotence check
+  test_sequence:
+    - destroy
+    - create
+    - converge
+    - verify
+    - destroy
